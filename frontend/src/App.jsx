@@ -16,6 +16,7 @@ import Login from './pages/Login';
 import Register from './pages/Register';
 import VerifyOTP from './pages/VerifyOTP';
 import VerifyLoginOTP from './pages/VerifyLoginOTP';
+import ForgotPassword from './pages/ForgotPassword';
 
 import { AuthProvider, useAuth } from './context/AuthContext';
 
@@ -33,7 +34,6 @@ import Notifications from './pages/Notifications';
 function AIAssistant() {
     return <AILearning />;
 }
-
 
 function RootRedirect() {
     const { isAuthenticated, loading } = useAuth();
@@ -70,6 +70,7 @@ function App() {
                     <Route path="/home" element={<Home />} />
                     <Route path="/login" element={<Login />} />
                     <Route path="/register" element={<Register />} />
+                    <Route path="/forgot-password" element={<ForgotPassword />} />
 
                     <Route
                         path="/verify-otp"
@@ -127,8 +128,8 @@ function App() {
                             />
 
                             <Route
-                                    path="/recommendations"
-                                    element={<Recommendations />}
+                                path="/recommendations"
+                                element={<Recommendations />}
                             />
 
                             <Route

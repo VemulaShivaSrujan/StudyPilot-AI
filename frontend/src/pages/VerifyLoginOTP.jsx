@@ -1,5 +1,5 @@
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 
 import {
     useLocation,
@@ -25,7 +25,12 @@ const VerifyLoginOTP = () => {
     const [showOtp, setShowOtp] = useState(false);
 
     const [loading, setLoading] = useState(false);
+    const [resendLoading, setResendLoading] = useState(false);
+
     const [error, setError] = useState('');
+    const [success, setSuccess] = useState('');
+
+    const [countdown, setCountdown] = useState(0);
 
     const location = useLocation();
     const navigate = useNavigate();
@@ -34,8 +39,22 @@ const VerifyLoginOTP = () => {
 
     const email = location.state?.email;
 
+    // Countdown timer
+    useEffect(() => {
+
+        if (countdown <= 0) return;
+
+        const timer = setInterval(() => {
+            setCountdown(previous => previous - 1);
+        }, 1000);
+
+        return () => clearInterval(timer);
+
+    }, [countdown]);
+
     // Mask email address
     const maskEmail = (email) => {
+
         const [local, domain] = email.split('@');
         const [domainName, ...extensions] = domain.split('.');
 
@@ -48,6 +67,7 @@ const VerifyLoginOTP = () => {
         e.preventDefault();
 
         setError('');
+        setSuccess('');
         setLoading(true);
 
         try {
@@ -62,7 +82,6 @@ const VerifyLoginOTP = () => {
 
             if (response.data.success) {
 
-                // Save token and load student profile
                 const loginSuccess = await login(
                     response.data.token
                 );
@@ -92,6 +111,48 @@ const VerifyLoginOTP = () => {
         } finally {
 
             setLoading(false);
+
+        }
+    };
+
+    // Resend login OTP
+    const handleResendOTP = async () => {
+
+        setError('');
+        setSuccess('');
+        setResendLoading(true);
+
+        try {
+
+            const response = await api.post(
+                '/auth/resend-login-otp',
+                {
+                    email
+                }
+            );
+
+            if (response.data.success) {
+
+                setOtp('');
+                setCountdown(60);
+
+                setSuccess(
+                    response.data.message ||
+                    'A new login OTP has been sent to your email.'
+                );
+
+            }
+
+        } catch (error) {
+
+            setError(
+                error.response?.data?.message ||
+                'Unable to resend OTP. Please try again.'
+            );
+
+        } finally {
+
+            setResendLoading(false);
 
         }
     };
@@ -126,6 +187,7 @@ const VerifyLoginOTP = () => {
     }
 
     return (
+
         <div className="auth-container">
 
             <form
@@ -133,27 +195,29 @@ const VerifyLoginOTP = () => {
                 onSubmit={handleSubmit}
             >
 
-                {/* Logo */}
                 <div className="auth-logo">
                     <GraduationCap size={35} />
                     <h2>StudyPilot AI</h2>
                 </div>
 
-                {/* Heading */}
                 <h1>Verify Your Login</h1>
 
                 <p>
                     Enter the six-digit OTP sent to your email.
                 </p>
 
-                {/* Error Message */}
                 {error && (
                     <div className="auth-error">
                         {error}
                     </div>
                 )}
 
-                {/* Email Address */}
+                {success && (
+                    <div className="auth-success">
+                        {success}
+                    </div>
+                )}
+
                 <label>Email Address</label>
 
                 <div className="auth-input">
@@ -168,7 +232,6 @@ const VerifyLoginOTP = () => {
 
                 </div>
 
-                {/* OTP Input */}
                 <label>Enter OTP</label>
 
                 <div className="auth-input otp-input">
@@ -190,7 +253,6 @@ const VerifyLoginOTP = () => {
                         required
                     />
 
-                    {/* Show / Hide OTP */}
                     <button
                         type="button"
                         className="otp-toggle"
@@ -208,13 +270,41 @@ const VerifyLoginOTP = () => {
 
                 </div>
 
-                {/* Verify Button */}
                 <button
                     type="submit"
                     disabled={loading || otp.length !== 6}
                 >
                     {loading ? 'Verifying...' : 'Verify & Login'}
                 </button>
+
+                {/* Resend OTP */}
+                <div className="resend-otp-section">
+
+                    <span>Didn't receive the OTP?</span>
+
+                    {countdown > 0 ? (
+
+                        <span className="resend-otp-countdown">
+                            Resend in {countdown}s
+                        </span>
+
+                    ) : (
+
+                        <button
+                            type="button"
+                            className="resend-otp-button"
+                            onClick={handleResendOTP}
+                            disabled={resendLoading}
+                        >
+                            {resendLoading
+                                ? 'Sending...'
+                                : 'Resend OTP'
+                            }
+                        </button>
+
+                    )}
+
+                </div>
 
                 <p className="auth-footer">
                     Your account security is protected by OTP verification.

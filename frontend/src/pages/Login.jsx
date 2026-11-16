@@ -1,7 +1,12 @@
 
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { GraduationCap, Mail, Lock } from 'lucide-react';
+import {
+    GraduationCap,
+    Mail,
+    Lock
+} from 'lucide-react';
+
 import api from '../services/api';
 import './Auth.css';
 
@@ -33,7 +38,9 @@ const Login = () => {
 
             if (response.data.success) {
                 navigate('/verify-login-otp', {
-                    state: { email: formData.email }
+                    state: {
+                        email: formData.email
+                    }
                 });
             }
         } catch (error) {
@@ -57,7 +64,9 @@ const Login = () => {
                 <h1>Welcome Back!</h1>
                 <p>Login to continue your learning journey.</p>
 
-                {error && <div className="auth-error">{error}</div>}
+                {error && (
+                    <div className="auth-error">{error}</div>
+                )}
 
                 <label>Email Address</label>
                 <div className="auth-input">
@@ -85,12 +94,32 @@ const Login = () => {
                     />
                 </div>
 
+                <div style={{
+                    display: 'flex',
+                    justifyContent: 'flex-end',
+                    marginTop: '-8px',
+                    marginBottom: '15px'
+                }}>
+                    <Link
+                        to="/forgot-password"
+                        style={{
+                            color: '#4f46e5',
+                            fontSize: '14px',
+                            fontWeight: '600',
+                            textDecoration: 'none'
+                        }}
+                    >
+                        Forgot Password?
+                    </Link>
+                </div>
+
                 <button type="submit" disabled={loading}>
                     {loading ? 'Please wait...' : 'Login'}
                 </button>
 
                 <p className="auth-footer">
-                    Don't have an account? <Link to="/register">Register</Link>
+                    Don't have an account?{' '}
+                    <Link to="/register">Register</Link>
                 </p>
             </form>
         </div>

@@ -151,13 +151,36 @@
 }
 
 /* ==============================
+   FORGOT PASSWORD LINK
+============================== */
+
+.auth-card > div:has(> a[href="/forgot-password"]) {
+    display: flex;
+    justify-content: flex-end;
+    margin: 12px 0 0 !important;
+}
+
+.auth-card > div:has(> a[href="/forgot-password"]) a {
+    color: #4f46e5;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.auth-card > div:has(> a[href="/forgot-password"]) a:hover {
+    color: #1d4ed8;
+    text-decoration: underline;
+}
+
+/* ==============================
    BUTTONS
 ============================== */
 
 .auth-card button {
     width: 100%;
     min-height: 48px;
-    margin-top: 25px;
+    margin-top: 20px;
     padding: 13px 18px;
     color: #ffffff;
     background: linear-gradient(
@@ -352,4 +375,56 @@
     .otp-input {
         gap: 6px;
     }
+}
+
+
+/* =====================================
+   RESEND LOGIN OTP
+===================================== */
+
+.resend-otp-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: wrap;
+    margin-top: 18px;
+    color: #64748b;
+    font-size: 13px;
+}
+
+.auth-card .resend-otp-button {
+    width: auto;
+    min-height: auto;
+    margin: 0;
+    padding: 5px 3px;
+    color: #2563eb;
+    background: transparent;
+    border: none;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: none;
+}
+
+.auth-card .resend-otp-button:hover:not(:disabled) {
+    color: #1d4ed8;
+    background: transparent;
+    text-decoration: underline;
+    transform: none;
+    box-shadow: none;
+}
+
+.auth-card .resend-otp-button:disabled {
+    color: #94a3b8;
+    background: transparent;
+    cursor: not-allowed;
+    opacity: 1;
+}
+
+.resend-otp-countdown {
+    color: #64748b;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
 }
