@@ -4,8 +4,7 @@
 
 ## 🌐 Live Demo
 
-- **Frontend:** https://study-pilot-ai-cyan.vercel.app/
-- **Backend:** https://studypilot-ai-wwus.onrender.com
+https://study-pilot-ai-cyan.vercel.app/
 
 ---
 
